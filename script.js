@@ -14,7 +14,7 @@ const SUPABASE_URL = "https://jadrituywnhppjnjmrtl.supabase.co";
 const SUPABASE_KEY =
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImphZHJpdHV5d25ocHBqbmptcnRsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1MDcxNTcsImV4cCI6MjExMzA4MzE1N30.T8PFuLR9eVrrNIclnt0AqkCQHWPuoDXTabXXNM2yvzA";
 
-const SITE_URL = "https://novatestbuild.netlify.app";
+const SITE_URL = "https://novaunreleased.netlify.app";
 
 const EDGE_FUNCTION_URL =
   SUPABASE_URL + "/functions/v1/submit-inquiry";
