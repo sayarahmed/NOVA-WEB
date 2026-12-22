@@ -1,0 +1,920 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="NOVA WEB - Modern digital solutions for growing businesses.">
+  <meta name="theme-color" content="#07110d">
+
+  <title>NOVA WEB | Digital Solutions</title>
+
+  <link rel="icon" type="image/png" href="nova-logo.png">
+  <link rel="apple-touch-icon" href="nova-logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- LOGIN FIRST SCREEN -->
+  <section id="account" class="account-section login-gate">
+
+    <div class="container">
+
+      <div class="section-title">
+        <div class="hero-badge">
+          <span class="status-dot"></span>
+          NOVA WEB MEMBERSHIP
+        </div>
+
+        <h2>Your Digital <span>Experience.</span></h2>
+        <p>Sign in or create your account to enter NOVA WEB.</p>
+      </div>
+
+      <div class="account-card">
+
+        <div class="membership-brand">
+
+          <div class="membership-logo-wrap">
+            <img
+              src="nova-logo.png"
+              alt="NOVA WEB official logo"
+              class="membership-logo"
+            >
+          </div>
+
+          <div class="membership-brand-name">NOVA WEB</div>
+
+          <div class="membership-brand-tagline">
+            BUILD <span>•</span> DEVELOP <span>•</span> INNOVATE
+          </div>
+
+          <div class="membership-brand-divider">
+            <span></span>
+            <i>✦</i>
+            <span></span>
+          </div>
+
+          <p class="membership-brand-caption">
+            YOUR DIGITAL EXPERIENCE STARTS HERE
+          </p>
+
+        </div>
+
+        <div id="account-logged-out">
+
+          <div class="account-tabs">
+
+            <button type="button" id="showLogin"
+              class="account-tab active">
+              Login
+            </button>
+
+            <button type="button" id="showSignup"
+              class="account-tab">
+              Create Account
+            </button>
+
+          </div>
+
+          <!-- LOGIN -->
+          <form id="loginForm" class="account-form">
+
+            <h3>Welcome Back</h3>
+            <p>Sign in to your NOVA WEB account.</p>
+
+            <label for="loginEmail">Email Address</label>
+
+            <input type="email" id="loginEmail"
+              autocomplete="email"
+              placeholder="Enter your email" required>
+
+            <label for="loginPassword">Password</label>
+
+            <div class="password-field">
+
+              <input type="password" id="loginPassword"
+                autocomplete="current-password"
+                placeholder="Enter your password" required>
+
+              <button type="button" class="password-toggle"
+                data-password-target="loginPassword"
+                aria-label="Show password" aria-pressed="false">
+
+                <svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+
+              </button>
+
+            </div>
+
+            <button type="submit" class="btn account-submit">
+              Login →
+            </button>
+
+            <button type="button" id="forgotPasswordBtn"
+              class="forgot-password-btn">
+              Forgot Password?
+            </button>
+
+            <p id="loginMessage" class="account-message"
+              aria-live="polite"></p>
+
+          </form>
+
+          <!-- SIGNUP -->
+          <form id="signupForm" class="account-form" hidden>
+
+            <h3>Create Your Account</h3>
+            <p>Join NOVA WEB and get started.</p>
+
+            <!-- STEP 1 -->
+            <div id="signupDetailsStep">
+
+              <label for="signupName">Full Name</label>
+
+              <input type="text" id="signupName"
+                autocomplete="name" minlength="2" maxlength="100"
+                placeholder="Enter your full name" required>
+
+              <label for="signupEmail">Email Address</label>
+
+              <input type="email" id="signupEmail"
+                autocomplete="email"
+                placeholder="Enter your email" required>
+
+              <button type="button" id="sendSignupOtpBtn"
+                class="btn account-submit">
+                Continue & Send OTP →
+              </button>
+
+            </div>
+
+            <!-- STEP 2 -->
+            <div id="signupOtpStep" hidden>
+
+              <p>A 6-digit verification code has been sent to your email.</p>
+
+              <label for="signupOtp">Email Verification Code</label>
+
+              <input type="text" id="signupOtp"
+                inputmode="numeric" autocomplete="one-time-code"
+                maxlength="6" minlength="6"
+                pattern="[0-9]{6}"
+                placeholder="Enter your 6-digit OTP">
+
+              <button type="button" id="verifySignupOtpBtn"
+                class="btn account-submit">
+                Continue →
+              </button>
+
+              <button type="button" id="resendSignupOtpBtn"
+                class="recovery-secondary-btn" disabled>
+                Resend OTP (01:00)
+              </button>
+
+              <p id="signupOtpTimer"
+                class="account-message" aria-live="polite">
+                You can request another code in 01:00.
+              </p>
+
+              <button type="button" id="backToSignupDetailsBtn"
+                class="recovery-secondary-btn">
+                ← Change Name or Email
+              </button>
+
+            </div>
+
+            <!-- STEP 3 -->
+            <div id="signupPasswordStep" hidden>
+
+              <p>
+                Enter your verification code and create your password
+                to complete signup.
+              </p>
+
+              <label for="signupPassword">Password</label>
+
+              <div class="password-field">
+
+                <input type="password" id="signupPassword"
+                  autocomplete="new-password" minlength="8"
+                  placeholder="Create a password (minimum 8 characters)">
+
+                <button type="button" class="password-toggle"
+                  data-password-target="signupPassword"
+                  aria-label="Show password" aria-pressed="false">
+
+                  <svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+
+                </button>
+
+              </div>
+
+              <label for="confirmPassword">Confirm Password</label>
+
+              <div class="password-field">
+
+                <input type="password" id="confirmPassword"
+                  autocomplete="new-password" minlength="8"
+                  placeholder="Enter your password again">
+
+                <button type="button" class="password-toggle"
+                  data-password-target="confirmPassword"
+                  aria-label="Show password" aria-pressed="false">
+
+                  <svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+
+                </button>
+
+              </div>
+
+              <button type="submit" id="finishSignupBtn"
+                class="btn account-submit">
+                Create My Account →
+              </button>
+
+            </div>
+
+            <p id="signupMessage" class="account-message"
+              aria-live="polite"></p>
+
+          </form>
+
+          <!-- PASSWORD RECOVERY -->
+          <form id="recoveryForm" class="account-form" hidden>
+
+            <h3>Reset Your Password</h3>
+
+            <p>
+              Verify your registered email with a 6-digit OTP
+              to create a new password.
+            </p>
+
+            <div id="recoveryEmailStep" class="recovery-step">
+
+              <label for="recoveryEmail">
+                Registered Email Address
+              </label>
+
+              <input type="email" id="recoveryEmail"
+                autocomplete="email"
+                placeholder="Enter your registered email" required>
+
+              <button type="button" id="sendRecoveryOtpBtn"
+                class="btn account-submit">
+                Send OTP →
+              </button>
+
+            </div>
+
+            <div id="recoveryOtpStep" class="recovery-step" hidden>
+
+              <p>
+                Enter the 6-digit verification code sent to your email.
+              </p>
+
+              <label for="recoveryOtp">6-Digit OTP</label>
+
+              <input type="text" id="recoveryOtp"
+                inputmode="numeric" autocomplete="one-time-code"
+                maxlength="6" minlength="6"
+                pattern="[0-9]{6}"
+                placeholder="Enter 6-digit OTP">
+
+              <button type="button" id="verifyRecoveryOtpBtn"
+                class="btn account-submit">
+                Verify OTP →
+              </button>
+
+              <button type="button" id="resendRecoveryOtpBtn"
+                class="recovery-secondary-btn">
+                Resend OTP
+              </button>
+
+            </div>
+
+            <div id="recoveryPasswordStep"
+              class="recovery-step" hidden>
+
+              <p>
+                OTP verified. You can now create your new password.
+              </p>
+
+              <label for="recoveryNewPassword">
+                New Password
+              </label>
+
+              <div class="password-field">
+
+                <input type="password" id="recoveryNewPassword"
+                  autocomplete="new-password" minlength="8"
+                  placeholder="Enter new password">
+
+                <button type="button" class="password-toggle"
+                  data-password-target="recoveryNewPassword"
+                  aria-label="Show password" aria-pressed="false">
+
+                  <svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+
+                </button>
+
+              </div>
+
+              <label for="recoveryConfirmPassword">
+                Confirm New Password
+              </label>
+
+              <div class="password-field">
+
+                <input type="password" id="recoveryConfirmPassword"
+                  autocomplete="new-password" minlength="8"
+                  placeholder="Enter new password again">
+
+                <button type="button" class="password-toggle"
+                  data-password-target="recoveryConfirmPassword"
+                  aria-label="Show password" aria-pressed="false">
+
+                  <svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+
+                </button>
+
+              </div>
+
+              <button type="button" id="updateRecoveryPasswordBtn"
+                class="btn account-submit">
+                Update Password →
+              </button>
+
+            </div>
+
+            <p id="recoveryMessage" class="account-message"
+              aria-live="polite"></p>
+
+            <button type="button" id="backToLoginBtn"
+              class="recovery-secondary-btn">
+              ← Back to Login
+            </button>
+
+          </form>
+
+        </div>
+
+        <!-- LOGGED-IN ACCOUNT -->
+        <div id="account-logged-in" hidden>
+
+          <div class="account-welcome">
+
+            <div class="account-avatar">N.</div>
+
+            <h3>Welcome to NOVA WEB</h3>
+
+            <p id="accountUserEmail"></p>
+            <p id="accountUserName"></p>
+
+          </div>
+
+          <button type="button" id="logoutBtn"
+            class="btn account-submit">
+            Enter NOVA WEB →
+          </button>
+
+          <p id="logoutMessage" class="account-message"
+            aria-live="polite"></p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- PROTECTED WEBSITE -->
+  <div id="protectedSite" hidden>
+
+    <!-- HEADER -->
+    <header>
+      <nav class="container">
+
+        <a href="#home" class="logo" aria-label="NOVA WEB Home">
+          <img
+            src="nova-logo.png"
+            alt="NOVA WEB"
+            class="site-logo"
+          >
+          <span>NOVA WEB</span>
+        </a>
+
+        <button class="menu-btn" id="menuBtn"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          aria-controls="navLinks"
+          type="button">☰</button>
+
+        <ul class="nav-links" id="navLinks">
+
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+
+          <li>
+            <button type="button" id="siteLogoutBtn"
+              class="account-nav-link">
+              Logout
+            </button>
+          </li>
+
+        </ul>
+
+      </nav>
+    </header>
+
+
+    <main>
+
+      <!-- HOME -->
+      <section class="hero" id="home">
+
+        <div class="container hero-layout">
+
+          <div class="hero-content">
+
+            <div class="hero-badge">
+              <span class="status-dot"></span>
+              INDEPENDENT DIGITAL STUDIO
+            </div>
+
+            <h1>We Build What’s <span>Next.</span></h1>
+
+            <p class="hero-description">
+              NOVA WEB transforms ambitious ideas into
+              powerful digital experiences, intelligent
+              solutions and modern business platforms.
+            </p>
+
+            <div class="hero-actions">
+
+              <a href="#services" class="btn">
+                Explore Our Services →
+              </a>
+
+              <a href="#contact" class="btn btn-outline">
+                Start a Project
+              </a>
+
+            </div>
+
+            <div class="hero-stats">
+
+              <div>
+                <strong>01</strong>
+                <span>Creative Thinking</span>
+              </div>
+
+              <div>
+                <strong>02</strong>
+                <span>Smart Solutions</span>
+              </div>
+
+              <div>
+                <strong>03</strong>
+                <span>Future Focused</span>
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="hero-visual">
+
+            <div class="visual-card">
+
+              <div class="visual-top">
+                <span>NOVA / SYSTEM</span>
+                <span class="live-status">● ONLINE</span>
+              </div>
+
+              <img
+                src="nova-logo.png"
+                alt="NOVA WEB brand symbol"
+                class="visual-logo"
+              >
+
+              <h3>Ideas into Impact.</h3>
+
+              <p>Design. Develop. Automate. Grow.</p>
+
+              <div class="visual-line"></div>
+
+              <div class="visual-footer">
+                <span>DIGITAL INNOVATION</span>
+                <span>EST. 2026</span>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- SERVICES -->
+      <section id="services" class="services-section">
+
+        <div class="container">
+
+          <div class="section-title">
+
+            <div class="hero-badge">
+              <span class="status-dot"></span>
+              WHAT WE DO
+            </div>
+
+            <h2>
+              Solutions Built for <span>Tomorrow.</span>
+            </h2>
+
+            <p>
+              We combine creativity, technology and intelligence
+              to help businesses move forward.
+            </p>
+
+          </div>
+
+          <div class="services">
+
+            <div class="service-card">
+
+              <div class="service-number">01 / DIGITAL</div>
+              <div class="icon">🌐</div>
+
+              <h3>Web Development</h3>
+
+              <p>
+                High-performance websites designed to build trust,
+                attract customers and grow your business.
+              </p>
+
+              <a href="#contact" class="service-link">
+                Start a Project →
+              </a>
+
+            </div>
+
+            <div class="service-card">
+
+              <div class="service-number">02 / DESIGN</div>
+              <div class="icon">✦</div>
+
+              <h3>Digital Experiences</h3>
+
+              <p>
+                Modern interfaces and responsive experiences
+                that make your brand stand out on every screen.
+              </p>
+
+              <a href="#contact" class="service-link">
+                Start a Project →
+              </a>
+
+            </div>
+
+            <div class="service-card">
+
+              <div class="service-number">03 / INTELLIGENCE</div>
+              <div class="icon">🤖</div>
+
+              <h3>AI & Automation</h3>
+
+              <p>
+                Smarter workflows and intelligent solutions
+                that reduce repetitive work and save time.
+              </p>
+
+              <a href="#contact" class="service-link">
+                Start a Project →
+              </a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ABOUT -->
+      <section class="about" id="about">
+
+        <div class="container about-layout">
+
+          <div class="about-visual">
+
+            <div class="about-card">
+
+              <div class="about-card-top">
+                <span>NOVA / ABOUT</span>
+                <span>2026</span>
+              </div>
+
+              <img
+                src="nova-logo.png"
+                alt="NOVA WEB logo"
+                class="about-logo-image"
+              >
+
+              <h3>Beyond Ordinary.</h3>
+
+              <p>Think Different. Build Better.</p>
+
+              <div class="about-card-line"></div>
+
+              <div class="about-card-bottom">
+                <span>CREATIVITY</span>
+                <span>INNOVATION</span>
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="about-content">
+
+            <div class="hero-badge">
+              <span class="status-dot"></span>
+              WHO WE ARE
+            </div>
+
+            <h2>
+              Technology Meets <span>Creativity.</span>
+            </h2>
+
+            <p>
+              NOVA WEB is an independent digital studio focused on
+              building modern websites, intelligent automation and
+              meaningful digital experiences.
+            </p>
+
+            <p>
+              We believe great technology should be simple,
+              accessible and useful. Our mission is to turn
+              ambitious ideas into practical digital solutions.
+            </p>
+
+            <a href="#contact" class="btn">
+              Let's Work Together →
+            </a>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- CONTACT -->
+      <section id="contact" class="contact-section">
+
+        <div class="container">
+
+          <div class="section-title">
+
+            <div class="hero-badge">
+              <span class="status-dot"></span>
+              LET'S CONNECT
+            </div>
+
+            <h2>
+              Let's Build Something <span>Remarkable.</span>
+            </h2>
+
+            <p>
+              Have an idea, a project or a vision?
+              Let's turn it into something meaningful.
+            </p>
+
+          </div>
+
+          <div class="contact-layout">
+
+            <div class="contact-info">
+
+              <h3>Start a Conversation.</h3>
+
+              <p>
+                Tell us what you're planning. We're here to explore
+                ideas and create digital solutions together.
+              </p>
+
+              <div class="contact-feature">
+
+                <span>01</span>
+
+                <div>
+                  <strong>Share Your Vision</strong>
+                  <p>Tell us about your idea.</p>
+                </div>
+
+              </div>
+
+              <div class="contact-feature">
+
+                <span>02</span>
+
+                <div>
+                  <strong>Plan the Solution</strong>
+                  <p>Explore the right approach.</p>
+                </div>
+
+              </div>
+
+              <div class="contact-feature">
+
+                <span>03</span>
+
+                <div>
+                  <strong>Build the Future</strong>
+                  <p>Turn your idea into reality.</p>
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <form class="contact-form" id="contactForm">
+
+              <div class="form-heading">
+                <h3>Send an Inquiry</h3>
+                <p>Fill in the details below.</p>
+              </div>
+
+              <label for="name">Your Name</label>
+
+              <input type="text" id="name"
+                placeholder="Enter your name"
+                autocomplete="name" required>
+
+              <label for="email">Email Address</label>
+
+              <input type="email" id="email"
+                placeholder="Enter your email"
+                autocomplete="email" required>
+
+              <label for="message">Project Details</label>
+
+              <textarea id="message"
+                placeholder="Tell us about your project..."
+                required></textarea>
+
+              <button type="submit" class="btn">
+                Send Inquiry →
+              </button>
+
+              <p id="form-message" aria-live="polite"></p>
+
+              <div class="form-note">
+                NOVA WEB · LET'S CREATE SOMETHING GREAT
+              </div>
+
+            </form>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+      <div class="container">
+
+        <div class="footer-main">
+
+          <div class="footer-brand">
+
+            <a href="#home" class="footer-logo"
+              aria-label="NOVA WEB Home">
+
+              <img
+                src="nova-logo.png"
+                alt="NOVA WEB"
+                class="footer-logo-image"
+              >
+
+            </a>
+
+            <p>
+              Building digital experiences, intelligent solutions
+              and a better digital future.
+            </p>
+
+          </div>
+
+          <div class="footer-links">
+
+            <h3>Explore</h3>
+
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+
+          </div>
+
+          <div class="footer-links">
+
+            <h3>Our Focus</h3>
+
+            <span>Web Development</span>
+            <span>Digital Experiences</span>
+            <span>AI & Automation</span>
+
+          </div>
+
+          <div class="footer-cta">
+
+            <h3>Have an idea?</h3>
+
+            <p>Let's create something remarkable.</p>
+
+            <a href="#contact" class="btn">
+              Start a Project →
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+          <p>
+            © <span id="year"></span> NOVA WEB.
+            All rights reserved.
+          </p>
+
+          <p class="footer-credit">
+            CRAFTED WITH <span>♥</span> BY
+            <strong>SAYAR AHMED</strong>
+          </p>
+
+        </div>
+
+      </div>
+
+    </footer>
+
+    <button id="backTop" aria-label="Back to top"
+      type="button">↑</button>
+
+  </div>
+
+
+  <!-- SUPABASE -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
